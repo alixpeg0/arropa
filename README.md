@@ -2,6 +2,9 @@
 
 Financiamiento colaborativo para estudiantes foráneos. Laravel 13, PHP 8.3, MySQL 8, Vue 3, Inertia y Tailwind. Cobros CoDi con Pey.
 
+## Video: cómo funciona
+[Ver el video explicativo (MP4, 4 min, con narración y subtítulos)](https://github.com/alixpeg0/arropa/raw/main/docs/Arropa-como-funciona.mp4). Los nombres y montos que aparecen son de demostración.
+
 ## Abrir en este equipo
 1. Arranca MySQL en Laragon.
 2. Ejecuta `iniciar.cmd` y entra en http://127.0.0.1:8090
