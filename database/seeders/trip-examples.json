@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "san-cristobal",
+    "original": "4f8b13c0-7d71-43dc-a520-698d152a0f8f",
+    "title": "San Cristóbal",
+    "purpose": "Fin de semana con amistades",
+    "category": "Transporte",
+    "goal": 9000.0,
+    "collected": 9000.0,
+    "starts": "2026-12-15",
+    "ends": "2027-01-14",
+    "contributions": [
+      {
+        "amount": 3000.0,
+        "date": "2026-12-05"
+      },
+      {
+        "amount": 3000.0,
+        "date": "2026-12-06"
+      },
+      {
+        "amount": 3000.0,
+        "date": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "slug": "huatulco",
+    "original": "6484b445-f6d5-4236-8936-8cc50108a389",
+    "title": "Huatulco",
+    "purpose": "Vacaciones en familia",
+    "category": "Transporte",
+    "goal": 18000.0,
+    "collected": 15300.0,
+    "starts": "2026-12-15",
+    "ends": "2027-01-29",
+    "contributions": [
+      {
+        "amount": 9000.0,
+        "date": "2026-12-05"
+      },
+      {
+        "amount": 6300.0,
+        "date": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "slug": "oaxaca",
+    "original": "74672122-3506-451d-a452-e4a8ca5a0647",
+    "title": "Oaxaca",
+    "purpose": "Viaje de graduación",
+    "category": "Transporte",
+    "goal": 24000.0,
+    "collected": 10800.0,
+    "starts": "2026-12-15",
+    "ends": "2027-03-15",
+    "contributions": [
+      {
+        "amount": 4000.0,
+        "date": "2026-12-05"
+      },
+      {
+        "amount": 4000.0,
+        "date": "2026-12-06"
+      },
+      {
+        "amount": 2800.0,
+        "date": "2026-12-07"
+      }
+    ]
+  }
+]

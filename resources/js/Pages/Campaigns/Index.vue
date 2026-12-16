@@ -3,8 +3,9 @@ import { reactive } from 'vue'
 import { Head, router } from '@inertiajs/vue3'
 import CategoryPicker from '../../Components/CategoryPicker.vue'
 import CampaignExamples from '../../Components/CampaignExamples.vue'
+import TripExamples from '../../Components/TripExamples.vue'
 import CampaignCard from '../../Components/CampaignCard.vue'
-const props = defineProps({ campaigns: Array, categories: Array, filters: Object, photos: Object })
+const props = defineProps({ campaigns: Array, trips: Array, categories: Array, filters: Object, selectedTrip: String, photos: Object })
 const f = reactive({ q: props.filters.q ?? '', category: props.filters.category ?? '' })
 const pick = id => { f.category = id; search() }
 const search = () => router.get('/campanas', Object.fromEntries(Object.entries(f).filter(([, v]) => v)), { preserveState: true })
@@ -19,7 +20,8 @@ const search = () => router.get('/campanas', Object.fromEntries(Object.entries(f
   </form>
   <a v-if="campaigns.length && !filters.q" href="#ejemplos" style="display:inline-block;margin-bottom:18px">Ver ejemplos de campañas <ArropaIcon name="down" /></a>
   <div class="cards"><CampaignCard v-for="c in campaigns" :key="c.slug" :campaign="c" /></div>
-  <p v-if="!campaigns.length">No hay campañas activas con ese filtro.</p>
+  <p v-if="!campaigns.length && !trips?.length">No hay campañas activas con ese filtro.</p>
+  <TripExamples :trips="trips" :selected="selectedTrip" />
   <CampaignExamples :photos="photos" :categories="categories" :filters="filters" />
 </template>
 

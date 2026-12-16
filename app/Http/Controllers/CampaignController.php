@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\{Campaign, CampaignCategory, CampaignContribution, Document, PaymentRequest, User};
 use App\Services\PeyPaymentService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -36,16 +37,38 @@ class CampaignController
         ];
     }
 
+    // Los viajes originales de demostración también existen en instalaciones locales.
+    private static function realCampaigns()
+    {
+        return Campaign::whereNotIn('slug', DB::table('trip_examples')->select('original'));
+    }
+
+    private function tripExamples(array $filters = []): array
+    {
+        if (!empty($filters['category']) && !CampaignCategory::whereKey($filters['category'])->where('name', 'Transporte')->exists()) {
+            return [];
+        }
+        $needle = Str::lower(Str::ascii(trim($filters['q'] ?? '')));
+        return DB::table('trip_examples')->pluck('example')
+            ->map(function ($json) {
+                $trip = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+                $trip['credit'] = config('fotos.'.$trip['slug']);
+                return $trip;
+            })
+            ->filter(fn ($trip) => str_contains(Str::lower(Str::ascii($trip['title'].' '.$trip['purpose'].' '.$trip['category'])), $needle))
+            ->sortBy('ends')->values()->all();
+    }
+
     public static function stats(): array
     {
-        $active = Campaign::where('status', 'activa')->get();
+        $active = self::realCampaigns()->where('status', 'activa')->get();
 
         return [
             'students' => User::whereHas('roles', fn ($q) => $q->where('name', 'estudiante'))->count(),
             'active' => $active->count(),
-            'collected' => (float) Campaign::sum('collected_amount'),
-            'contributions' => CampaignContribution::count(),
-            'successful' => Campaign::whereColumn('collected_amount', '>=', 'goal_amount')->count(),
+            'collected' => (float) self::realCampaigns()->sum('collected_amount'),
+            'contributions' => CampaignContribution::whereIn('campaign_id', self::realCampaigns()->select('id'))->count(),
+            'successful' => self::realCampaigns()->whereColumn('collected_amount', '>=', 'goal_amount')->count(),
             'average' => (int) round($active->avg(fn ($c) => $c->percent()) ?? 0),
         ];
     }
@@ -53,20 +76,23 @@ class CampaignController
     public function landing()
     {
         return Inertia::render('Landing', [
-            'campaigns' => Campaign::with('user', 'category')->where('status', 'activa')->latest('id')->limit(3)->get()->map(self::card(...)),
+            'campaigns' => self::realCampaigns()->with('user', 'category')->where('status', 'activa')->latest('id')->limit(3)->get()->map(self::card(...)),
             'stats' => self::stats(),
+            'trips' => $this->tripExamples(),
         ]);
     }
 
     public function index(Request $r)
     {
         $filters = $r->validate(['q' => 'nullable|string|max:80', 'category' => 'nullable|integer']);
-        $campaigns = Campaign::with('user', 'category')->where('status', 'activa')
+        $campaigns = self::realCampaigns()->with('user', 'category')->where('status', 'activa')
             ->when($filters['q'] ?? null, fn ($query, $q) => $query->where('title', 'like', '%'.addcslashes($q, '%_\\').'%'))
             ->when($filters['category'] ?? null, fn ($query, $id) => $query->where('campaign_category_id', $id))
             ->orderBy('ends_at')->get()->map(self::card(...));
 
         return Inertia::render('Campaigns/Index', [
+            'trips' => $this->tripExamples($filters),
+            'selectedTrip' => $r->string('viaje')->toString(),
             'campaigns' => $campaigns, 'filters' => (object) $filters, 'photos' => config('fotos'),
             'categories' => CampaignCategory::orderBy('name')->get(['id', 'name']),
         ]);

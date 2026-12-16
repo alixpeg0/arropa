@@ -1,10 +1,11 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3'
 import SupportMark from '../Components/SupportMark.vue'
+import TripExamples from '../Components/TripExamples.vue'
 import CampaignCard from '../Components/CampaignCard.vue'
 import { money } from '../money'
 import advantages from '../Components/peyAdvantages'
-defineProps({ campaigns: Array, stats: Object })
+defineProps({ campaigns: Array, trips: Array, stats: Object })
 </script>
 <template>
   <Head title="Inicio" />
@@ -29,4 +30,5 @@ defineProps({ campaigns: Array, stats: Object })
     <div class="stat"><small><ArropaIcon name="cap" />ESTUDIANTES</small><strong>{{ stats.students }}</strong><span>{{ stats.successful }} metas logradas</span></div>
   </div>
   <div class="cards"><CampaignCard v-for="c in campaigns" :key="c.slug" :campaign="c" /></div>
+  <TripExamples :trips="trips" />
 </template>
