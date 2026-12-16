@@ -10,14 +10,14 @@ const errors = computed(() => Object.values(page.props.errors ?? {}))
   <div class="topbar"><header>
     <Link href="/" class="brand"><img :src="'/icons/logo.svg'" alt="" width="40" height="40"> arropa</Link>
     <nav class="row">
-      <Link href="/campanas">Explorar</Link>
-      <button type="button" class="light" id="replay">▶ ¿Cómo funciona?</button>
+      <Link href="/campanas"><ArropaIcon name="compass" />Explorar</Link>
+      <button type="button" class="light" id="replay"><ArropaIcon name="play" />¿Cómo funciona?</button>
       <template v-if="user">
-        <Link href="/panel">Mi panel</Link><Link href="/tandas">Tandas</Link><Link href="/perfil">Perfil</Link>
-        <Link v-if="user.roles.includes('admin')" href="/admin">Admin</Link>
+        <Link href="/panel"><ArropaIcon name="grid" />Mi panel</Link><Link href="/tandas"><ArropaIcon name="group" />Tandas</Link><Link href="/perfil"><ArropaIcon name="profile" />Perfil</Link>
+        <Link v-if="user.roles.includes('admin')" href="/admin"><ArropaIcon name="shield" />Admin</Link>
         <button type="button" class="light" @click="router.post('/salir')">Salir</button>
       </template>
-      <template v-else><Link href="/entrar">Entrar</Link><Link href="/registro" class="button">Crear cuenta</Link></template>
+      <template v-else><Link href="/entrar"><ArropaIcon name="enter" />Entrar</Link><Link href="/registro" class="button"><ArropaIcon name="join" />Crear cuenta</Link></template>
     </nav>
   </header></div>
   <main>

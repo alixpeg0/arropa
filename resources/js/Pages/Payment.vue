@@ -26,6 +26,6 @@ const label = { creando: 'Creando', pendiente: 'Esperando tu pago', pagada: 'Pag
     <p v-if="payment.status === 'pendiente'">{{ payment.channel === 'qr' ? 'Escanéalo con la opción CoDi de tu banca móvil.' : 'Revisa el aviso de CoDi en tu celular.' }} Vence a las {{ payment.expires }}.</p>
     <button v-if="['pendiente', 'expirada'].includes(payment.status)" :disabled="busy" @click="verify">Verificar con Pey</button>
     <p><small>REFERENCIA</small><br>{{ payment.reference }}</p>
-    <Link :href="payment.back">← Volver</Link>
+    <Link :href="payment.back"><ArropaIcon name="left" /> Volver</Link>
   </section>
 </template>

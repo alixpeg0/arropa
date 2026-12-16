@@ -17,7 +17,7 @@
 <div class="intro-scene">
 <svg viewBox="0 0 400 240" aria-hidden="true">
 <path class="dash" d="M200 130L70 60M200 130L330 60M200 130L70 195M200 130L330 195" stroke="#fffaf0" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round" fill="none"/>
-<g class="pop" style="--d:0s"><circle cx="200" cy="130" r="46" fill="#ffb545" stroke="#14333a" stroke-width="4"/><text x="200" y="145" text-anchor="middle" font-size="40">🔗</text></g>
+<g class="pop" style="--d:0s"><circle cx="200" cy="130" r="46" fill="#ffb545" stroke="#14333a" stroke-width="4"/><path d="M194 127l-9 9a10 10 0 0 0 14 14l9-9m-16-22 9-9a10 10 0 0 1 14 14l-9 9m-15 6 18-18" fill="none" stroke="#10294a" stroke-width="5" stroke-linecap="round"/></g>
 @foreach([[70,60,'#e8603c'],[330,60,'#8fcbb8'],[70,195,'#fffaf0'],[330,195,'#f7c6b0']] as $i => [$x,$y,$color])
 <g class="pop" style="--d:{{ .4 + $i * .35 }}s" stroke="#14333a" stroke-width="3"><circle cx="{{$x}}" cy="{{$y}}" r="32" fill="{{$color}}"/><circle cx="{{$x}}" cy="{{$y - 8}}" r="10" fill="#fff"/><path fill="#fff" d="M{{$x - 18}} {{$y + 22}}q18-30 36 0z"/></g>
 @endforeach

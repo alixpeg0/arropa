@@ -60,7 +60,7 @@ function move(event) {
   </button>
   <div id="category-menu" ref="menu" popover="auto" role="dialog" aria-label="Elegir categoría" @toggle="toggle" @keydown="move">
     <div class="picker-title">Elige una categoría
-      <button class="dismiss" type="button" popovertarget="category-menu" popovertargetaction="hide" aria-label="Cerrar categorías">×</button>
+      <button class="dismiss" type="button" popovertarget="category-menu" popovertargetaction="hide" aria-label="Cerrar categorías"><ArropaIcon name="close" /></button>
     </div>
     <div class="finder">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>

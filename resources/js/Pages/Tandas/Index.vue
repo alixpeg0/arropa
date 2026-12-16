@@ -16,7 +16,7 @@ const form = useForm({ name: '', goal_amount: '', members_count: 5, every_days: 
         <span class="chip">{{ g.status }}</span>
         <h2>{{ g.name }}</h2>
         <p>{{ g.members_count }} participantes · {{ money(g.quota_amount) }} cada {{ g.every_days }} días</p>
-        <Link class="button" :href="`/tandas/${g.slug}`">Ver tanda →</Link>
+        <Link class="button" :href="`/tandas/${g.slug}`">Ver tanda <ArropaIcon name="right" /></Link>
       </section>
       <section v-if="!groups.length"><p>Aún no participas en ninguna tanda. Pide el enlace a quien la organiza o crea una.</p></section>
     </div>

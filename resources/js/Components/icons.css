@@ -1,0 +1,64 @@
+.ar-icon,.scene .ar-icon{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.23em;flex:none;margin:0}
+.ar-icon:first-child:not(:only-child){margin-right:.34em}
+.ar-icon:last-child:not(:only-child){margin-left:.32em}
+.brand img{animation:none}
+header nav.row{column-gap:20px}
+header nav.row>a:not(.button){color:var(--ink)}
+header nav.row>a:not(.button) .ar-icon{color:#08747b}
+header nav.row>a,header nav.row>button,.scene .row a{display:inline-flex;align-items:center;gap:7px;justify-content:center}
+header nav.row .ar-icon,.scene .row .ar-icon{margin:0}
+header nav.row button,header nav.row .button,.scene .row .button{border:0;box-shadow:0 2px 5px #10294a15;padding:11px 17px}
+header nav.row button{background:#e3f6f4;color:#08636b}
+header nav.row>a:hover{text-decoration:none;color:var(--teal)}
+header nav.row>.button:hover{color:#fff;background:#08636b}
+.scene .row .button:first-child{background:#ffcc72;color:var(--ink)}
+.scene .row .button:nth-child(2){background:#fff;color:var(--ink)}
+.scene .row .button{padding:13px 21px}
+.scene .row{margin-top:20px!important}
+.why-pey li b,.perks b{display:inline-grid;place-items:center;flex:none;background:#e1f7f4;color:#103d55;border-radius:16px;width:60px;height:60px;animation:none}
+.why-pey li b{margin-bottom:10px;transition:transform .22s}
+.why-pey li:nth-child(2) b,.perks li:nth-child(2) b{background:#e8f1ff}
+.why-pey li:nth-child(5) b,.perks li:nth-child(5) b{background:#fff4de}
+.why-pey li .ar-feature{width:40px;height:40px}
+.why-pey ul{margin:22px 0 16px}
+.why-pey li{padding:19px;animation:none}
+.why-pey li strong{line-height:1.28;margin-bottom:8px}
+.why-pey li span{display:block;line-height:1.5}
+.why-pey>p{font-size:14px}
+.perks b{width:38px;height:38px;border-radius:11px}
+.perks .ar-feature{width:27px;height:27px}
+.assistant .assistant-options button{border:1px solid #bfdbdd;background:#f3faf9;box-shadow:none;color:#104953;min-height:40px}
+.assistant .assistant-options button[aria-pressed=true]{background:#0a7076;color:white}
+.assistant .assistant-nudge,.assistant .assistant-panel{box-shadow:0 8px 32px #0c2d4729;border:1px solid #d1e4eb}
+.assistant .assistant-nudge{background:#fff;color:#103d55}
+.stat small:has(.ar-icon){display:flex;align-items:center;gap:9px;letter-spacing:.08em}
+.stat small .ar-icon{width:30px;height:30px;padding:5px;color:#087078;border-radius:9px;background:#daf6f1;margin:0}
+.stat.main small .ar-icon{background:#ffffff26;color:#93f0df}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.why-pey li:hover b{transform:translateY(-3px)}}
+@media(max-width:840px){
+ header nav.row{column-gap:12px;font-size:14px}
+ header nav.row button,header nav.row .button{padding:9px 12px}
+ .topbar header{gap:10px}
+}
+@media(max-width:680px){
+ .topbar header{justify-content:center}
+ .topbar header nav.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;font-size:14px}
+ header nav.row>a,header nav.row>button{min-height:38px;padding:6px;width:100%;font-size:13px;gap:5px}
+ .topbar{position:relative;margin-bottom:16px}
+ .scene .row .button{width:100%;font-size:15px}
+ .why-pey ul{grid-template-columns:1fr}
+ .why-pey li{display:grid;grid-template-columns:52px 1fr;column-gap:12px;padding:15px}
+ .why-pey li b{grid-row:1/3;width:52px;height:52px;border-radius:14px;margin:0}
+ .why-pey li strong{margin:1px 0 4px}
+ .why-pey li .ar-feature{width:34px;height:34px}
+ .stats .stat{padding:14px}
+ .stat small:has(.ar-icon){flex-wrap:wrap;font-size:10px;letter-spacing:.04em;gap:5px}
+ .assistant .assistant-face{width:66px;height:66px}
+ .assistant .assistant-nudge{font-size:13px;padding:8px 12px}
+}.scene:has(.support-mark){position:relative}
+@media(min-width:960px){.scene:has(.support-mark)>p{width:61%}}
+@media(max-width:480px){.scene:has(.support-mark)>small{letter-spacing:.08em;font-size:10px}}
+.sample-actions>button:first-child{display:flex;align-items:center;justify-content:center;gap:5px}
+.sample-actions .ar-icon{flex:none}
+.assistant-close .ar-icon,.qr-close .ar-icon,.close-example .ar-icon,#category-menu .dismiss .ar-icon{width:18px;height:18px;vertical-align:middle;margin:0}
+@media(max-width:375px){.assistant .assistant-options button{font-size:12px;padding:7px 3px}}

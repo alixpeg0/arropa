@@ -17,7 +17,7 @@ const search = () => router.get('/campanas', Object.fromEntries(Object.entries(f
     <CategoryPicker :categories="categories" :value="f.category" @select="pick" />
     <button style="width:auto">Buscar</button>
   </form>
-  <a v-if="campaigns.length && !filters.q" href="#ejemplos" style="display:inline-block;margin-bottom:18px">Ver ejemplos de campañas ↓</a>
+  <a v-if="campaigns.length && !filters.q" href="#ejemplos" style="display:inline-block;margin-bottom:18px">Ver ejemplos de campañas <ArropaIcon name="down" /></a>
   <div class="cards"><CampaignCard v-for="c in campaigns" :key="c.slug" :campaign="c" /></div>
   <p v-if="!campaigns.length">No hay campañas activas con ese filtro.</p>
   <CampaignExamples :photos="photos" :categories="categories" :filters="filters" />

@@ -1,6 +1,8 @@
 import { createApp, h } from 'vue'
 import { createInertiaApp } from '@inertiajs/vue3'
 import Layout from './Layout.vue'
+import ArropaIcon from './Components/ArropaIcon.vue'
+import './Components/icons.css'
 
 const pages = import.meta.glob('./Pages/**/*.vue', { eager: true })
 
@@ -12,7 +14,7 @@ createInertiaApp({
     return page
   },
   setup({ el, App, props, plugin }) {
-    createApp({ render: () => h(App, props) }).use(plugin).mount(el)
+    createApp({ render: () => h(App, props) }).use(plugin).component('ArropaIcon', ArropaIcon).mount(el)
   },
 })
 

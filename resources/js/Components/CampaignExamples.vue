@@ -51,14 +51,14 @@ onMounted(() => {
         <p>{{ e.story }}</p>
         <div class="sample-total">Meta de ejemplo <b>{{ money(e.goal) }} MXN</b></div>
         <div class="sample-actions">
-          <button type="button" aria-haspopup="dialog" @click="preview(e)">Ver presupuesto y simular →</button>
+          <button type="button" aria-haspopup="dialog" @click="preview(e)">Simular aportes <ArropaIcon name="right" /></button>
           <QrButton :title="e.title" :url="`/campanas?ejemplo=${slug(e)}`" text="Escanea para ver este ejemplo. Es ficticio y no recibe pagos." />
         </div>
       </article>
     </div>
     <dialog ref="dialog" aria-labelledby="example-title" @click.self="dialog.close()">
       <div v-if="current" class="sheet">
-        <button type="button" class="close-example" aria-label="Cerrar ejemplo" autofocus @click="dialog.close()">×</button>
+        <button type="button" class="close-example" aria-label="Cerrar ejemplo" autofocus @click="dialog.close()"><ArropaIcon name="close" /></button>
         <small>EJEMPLO · {{ current.category }}</small>
         <h2 id="example-title">{{ current.title }}</h2>
         <p>{{ current.story }}</p>

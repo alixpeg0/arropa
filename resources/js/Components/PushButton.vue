@@ -27,7 +27,7 @@ async function enable() {
 <template>
   <div v-if="supported" class="row" style="margin-bottom:18px">
     <button type="button" class="light" style="width:auto" :disabled="state === 'denied'" @click="enable">
-      🔔 {{ state === 'on' ? 'Avisos activados (actualizar)' : state === 'denied' ? 'Avisos bloqueados en el navegador' : 'Activar avisos en este dispositivo' }}
+      <ArropaIcon name="bell" /> {{ state === 'on' ? 'Avisos activados (actualizar)' : state === 'denied' ? 'Avisos bloqueados en el navegador' : 'Activar avisos en este dispositivo' }}
     </button>
     <span class="field-error">{{ error }}</span>
   </div>

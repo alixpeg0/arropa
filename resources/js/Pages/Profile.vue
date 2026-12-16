@@ -13,7 +13,7 @@ const form = useForm({ phone: usePage().props.auth.phone ?? '', study_city: prop
       <template v-if="profile">
         <label>Ciudad donde estudias<input v-model="form.study_city"></label>
         <label>Identificación o constancia<input type="file" accept=".pdf,image/*" @input="form.document = $event.target.files[0]"></label>
-        <p v-for="d in documents" :key="d.id">📄 {{ d.original_name }}</p>
+        <p v-for="d in documents" :key="d.id"><ArropaIcon name="file" /> {{ d.original_name }}</p>
       </template>
       <button :disabled="form.processing">Guardar</button>
     </form>

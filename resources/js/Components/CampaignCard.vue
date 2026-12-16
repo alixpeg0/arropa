@@ -17,7 +17,7 @@ defineProps({ campaign: Object })
     <div class="bar"><i :class="{ done: campaign.percent >= 100 }" :style="{ width: campaign.percent + '%' }"></i></div>
     <p><b>{{ money(campaign.collected) }}</b> de {{ money(campaign.goal) }} · {{ campaign.percent }}%</p>
     <div class="row">
-      <Link class="button" :href="`/campanas/${campaign.slug}`">Ver campaña →</Link>
+      <Link class="button" :href="`/campanas/${campaign.slug}`">Ver campaña <ArropaIcon name="right" /></Link>
       <QrButton v-if="campaign.status === 'activa'" :title="campaign.title" :url="`/campanas/${campaign.slug}`" text="Escanea para abrir la campaña y apoyar." />
     </div>
   </section>

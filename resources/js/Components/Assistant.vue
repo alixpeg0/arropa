@@ -19,10 +19,10 @@ const greeting = computed(() => {
   return '¡Hola! Soy Arro. ¿En qué te ayudo?'
 })
 const topics = {
-  pedir: { label: '🙋 Pedir apoyo', text: 'Crea tu cuenta, publica tu necesidad con un documento y, cuando la autoricen, comparte tu enlace o tu QR.', link: ['/registro', 'Crear cuenta'], auth: ['/campanas/crear', 'Crear campaña'] },
-  apoyar: { label: '💛 Quiero apoyar', text: 'Elige una campaña, escribe la cantidad y genera tu cobro CoDi. Pagas desde tu banco.', link: ['/campanas', 'Ver campañas'] },
-  pey: { label: '⚡ ¿Por qué Pey?', text: '¡Esto es lo que ganas al pagar con Pey!' },
-  tandas: { label: '🤝 Tandas', text: 'Junten dinero en grupo: cuota, calendario y avisos. Cada quien acepta las reglas antes de entrar.', link: ['/tandas', 'Ir a tandas'] },
+  pedir: { icon: 'create', label: 'Pedir apoyo', text: 'Crea tu cuenta, publica tu necesidad con un documento y, cuando la autoricen, comparte tu enlace o tu QR.', link: ['/registro', 'Crear cuenta'], auth: ['/campanas/crear', 'Crear campaña'] },
+  apoyar: { icon: 'heart', label: 'Quiero apoyar', text: 'Elige una campaña, escribe la cantidad y genera tu cobro CoDi. Pagas desde tu banco.', link: ['/campanas', 'Ver campañas'] },
+  pey: { icon: 'bolt', label: '¿Por qué Pey?', text: '¡Esto es lo que ganas al pagar con Pey!' },
+  tandas: { icon: 'group', label: 'Tandas', text: 'Junten dinero en grupo: cuota, calendario y avisos. Cada quien acepta las reglas antes de entrar.', link: ['/tandas', 'Ir a tandas'] },
 }
 const message = computed(() => topics[topic.value]?.text ?? greeting.value)
 const action = computed(() => {
@@ -53,18 +53,18 @@ const toggle = () => { open.value = !open.value; nudge.value = false; topic.valu
   <div class="assistant" :class="{ open }" @keydown.esc="open = false">
     <transition name="pop">
       <div v-if="open" class="assistant-panel" role="dialog" aria-label="Asistente Arro">
-        <button type="button" class="assistant-close" aria-label="Cerrar asistente" @click="open = false">✕</button>
+        <button type="button" class="assistant-close" aria-label="Cerrar asistente" @click="open = false"><ArropaIcon name="close" /></button>
         <p class="bubble" aria-live="polite">{{ typed }}<span v-if="typed.length < message.length" class="caret">▍</span></p>
         <ul v-if="topic === 'pey'" class="perks">
-          <li v-for="(a, i) in advantages" :key="a.title" :style="{ animationDelay: i * 0.25 + 's' }"><b>{{ a.icon }}</b><span><strong>{{ a.title }}</strong>{{ a.text }}</span></li>
+          <li v-for="(a, i) in advantages" :key="a.title" :style="{ animationDelay: i * 0.25 + 's' }"><b><ArropaIcon :name="a.icon" /></b><span><strong>{{ a.title }}</strong>{{ a.text }}</span></li>
         </ul>
-        <Link v-if="action" :href="action[0]" class="button">{{ action[1] }} →</Link>
+        <Link v-if="action" :href="action[0]" class="button">{{ action[1] }} <ArropaIcon name="right" /></Link>
         <div class="assistant-options">
-          <button v-for="(t, key) in topics" :key="key" type="button" class="light" :aria-pressed="topic === key" @click="topic = key">{{ t.label }}</button>
+          <button v-for="(t, key) in topics" :key="key" type="button" class="light" :aria-pressed="topic === key" @click="topic = key"><ArropaIcon :name="t.icon" /> {{ t.label }}</button>
         </div>
       </div>
     </transition>
-    <button v-if="!open && nudge" type="button" class="assistant-nudge" @click="toggle">¿Te ayudo? 👋</button>
+    <button v-if="!open && nudge" type="button" class="assistant-nudge" @click="toggle"><ArropaIcon name="chat" /> ¿Te ayudo?</button>
     <button type="button" class="assistant-face" :aria-expanded="open" aria-label="Abrir asistente" @click="toggle"><Mascot /></button>
   </div>
 </template>

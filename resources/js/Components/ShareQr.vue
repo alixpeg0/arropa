@@ -14,6 +14,6 @@ const file = 'qr-' + (props.title ?? 'arropa').normalize('NFD').replace(/[^\w]+/
     <img v-if="image" class="qr" :src="image" :alt="`Código QR para abrir ${title}`">
     <p>{{ text ?? 'Escanea para abrir esta página y apoyar.' }}</p>
     <p v-if="local" class="field-error">Este equipo usa una dirección local: el código abrirá en celulares cuando el sitio esté publicado.</p>
-    <a v-if="image" class="button" :href="image" :download="file">⤓ Descargar QR</a>
+    <a v-if="image" class="button" :href="image" :download="file"><ArropaIcon name="download" /> Descargar QR</a>
   </div>
 </template>

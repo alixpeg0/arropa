@@ -27,7 +27,7 @@ const share = async () => {
         <div class="bar"><i :class="{ done: campaign.percent >= 100 }" :style="{ width: campaign.percent + '%' }"></i></div>
         <p><b>{{ money(campaign.collected) }}</b> de {{ money(campaign.goal) }} · {{ campaign.percent }}% · {{ campaign.count }} aportaciones</p>
         <button type="button" class="light" style="width:auto" @click="share">Compartir campaña</button>
-        <label v-if="canEdit">{{ photo.processing ? 'Subiendo…' : '📷 Agregar o cambiar imagen (máx. 5 MB)' }}<input type="file" accept="image/jpeg,image/png,image/webp" :disabled="photo.processing" @change="upload"></label>
+        <label v-if="canEdit"><ArropaIcon name="camera" /> {{ photo.processing ? 'Subiendo…' : 'Agregar o cambiar imagen (máx. 5 MB)' }}<input type="file" accept="image/jpeg,image/png,image/webp" :disabled="photo.processing" @change="upload"></label>
         <ShareQr v-if="campaign.status === 'activa'" :title="campaign.title" />
       </section>
       <section>

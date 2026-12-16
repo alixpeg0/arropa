@@ -7,10 +7,10 @@ const open = ref(false)
 function show() { open.value = true; dialog.value.showModal() }
 </script>
 <template>
-  <button type="button" class="qr-open" aria-haspopup="dialog" :aria-label="`Código QR de ${title}`" @click="show">▦ QR</button>
+  <button type="button" class="qr-open" aria-haspopup="dialog" :aria-label="`Código QR de ${title}`" @click="show"><ArropaIcon name="qr" /> QR</button>
   <dialog ref="dialog" class="qr-dialog" :aria-label="`Código QR de ${title}`" @click.self="dialog.close()" @close="open = false">
     <div v-if="open">
-      <button type="button" class="qr-close" aria-label="Cerrar" autofocus @click="dialog.close()">×</button>
+      <button type="button" class="qr-close" aria-label="Cerrar" autofocus @click="dialog.close()"><ArropaIcon name="close" /></button>
       <strong>{{ title }}</strong>
       <ShareQr :title="title" :url="url" :text="text" />
     </div>
