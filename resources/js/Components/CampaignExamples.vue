@@ -36,7 +36,7 @@ onMounted(() => {
 <template>
   <div v-if="shown.length" id="ejemplos">
     <h2>Ejemplos de campañas</h2>
-    <p>Historias ficticias para inspirarte. Puedes simular aportaciones sin enviar dinero.</p>
+    <p>Elige una historia y calcula cuánto podría aportar cada persona.</p>
     <div class="cards">
       <article v-for="e in shown" :key="e.category" class="sample">
         <figure class="sample-photo">
@@ -49,10 +49,10 @@ onMounted(() => {
         </div>
         <h3>{{ e.title }}</h3>
         <p>{{ e.story }}</p>
-        <div class="sample-total">Meta de ejemplo <b>{{ money(e.goal) }} MXN</b></div>
+        <div class="sample-total">Meta <b>{{ money(e.goal) }} MXN</b></div>
         <div class="sample-actions">
           <button type="button" aria-haspopup="dialog" @click="preview(e)">Simular aportes <ArropaIcon name="right" /></button>
-          <QrButton :title="e.title" :url="`/campanas?ejemplo=${slug(e)}`" text="Escanea para ver este ejemplo. Es ficticio y no recibe pagos." />
+          <QrButton :title="e.title" :url="`/campanas?ejemplo=${slug(e)}`" text="Escanea para abrir el simulador de aportaciones." />
         </div>
       </article>
     </div>
@@ -69,7 +69,7 @@ onMounted(() => {
         <label for="example-people">¿Entre cuántas personas? <b>{{ people }}</b></label>
         <input id="example-people" type="range" min="1" max="100" v-model.number="people">
         <output for="example-people">{{ money(current.goal / people) }} MXN <span>por persona, aproximadamente</span></output>
-        <p class="example-note">Simulación de un solo aporte por persona. Este ejemplo no recibe pagos.</p>
+        <p class="example-note">El cálculo considera una aportación por persona.</p>
       </div>
     </dialog>
   </div>

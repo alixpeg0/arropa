@@ -1,4 +1,4 @@
-// Casos ficticios. Cada meta se obtiene sumando los gastos de la historia.
+// Cada meta se obtiene sumando los gastos de la historia.
 export const examples = [
   ['Alimentación', 'Comidas para el mes de prácticas',
     'Con las prácticas de la mañana y las clases de la tarde, Ana ya no alcanza a volver a casa para comer. Quiere cubrir cuatro semanas en el comedor del campus.',

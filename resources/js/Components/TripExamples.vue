@@ -22,7 +22,7 @@ watch(() => [props.trips, props.selected], () => {
 <template>
   <div v-if="trips?.length" class="trip-samples" id="viajes">
     <h2>Viajes de ejemplo</h2>
-    <p>Así avanza una colecta. Los montos son simulados y no se incluyen en la recaudación real.</p>
+    <p>Descubre cómo cada aportación acerca al grupo a su destino.</p>
     <div class="cards">
       <section v-for="trip in trips" :key="trip.slug" class="trip">
         <figure class="foto">
@@ -35,8 +35,8 @@ watch(() => [props.trips, props.selected], () => {
         <div class="bar"><i :class="{done: percent(trip) === 100}" :style="{width: percent(trip)+'%'}"></i></div>
         <p><strong>{{ money(trip.collected) }}</strong> de {{ money(trip.goal) }} MXN</p>
         <div class="actions">
-          <button type="button" aria-haspopup="dialog" @click="show(trip)">Ver ejemplo <ArropaIcon name="right" /></button>
-          <QrButton :title="trip.title" :url="'/campanas?viaje='+trip.slug" text="Escanea para ver este viaje de ejemplo."/>
+          <button type="button" aria-haspopup="dialog" @click="show(trip)">Ver detalles <ArropaIcon name="right" /></button>
+          <QrButton :title="trip.title" :url="'/campanas?viaje='+trip.slug" text="Escanea para ver los detalles del viaje."/>
         </div>
       </section>
     </div>
@@ -51,7 +51,7 @@ watch(() => [props.trips, props.selected], () => {
           <span>{{ date(item.date) }}</span><b>{{ money(item.amount) }}</b>
         </div>
         <div class="total-example">{{ money(active.collected) }} de {{ money(active.goal) }} MXN · {{ percent(active) }} %</div>
-        <p>{{ active.collected >= active.goal ? '¡Meta alcanzada!' : 'Faltan '+money(active.goal-active.collected)+' MXN para la meta.' }} Este ejemplo no recibe pagos.</p>
+        <p>{{ active.collected >= active.goal ? '¡Meta alcanzada!' : 'Faltan '+money(active.goal-active.collected)+' MXN para la meta.' }}</p>
       </div>
     </dialog>
   </div>
