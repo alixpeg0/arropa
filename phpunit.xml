@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="false">
+    <testsuites><testsuite name="Feature"><directory>tests/Feature</directory></testsuite></testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DB_PREFIX" value="" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="VAPID_PRIVATE_KEY" value="" force="true"/>
+        <env name="PEY_API_KEY" value="llave-de-prueba" force="true"/>
+        <env name="PEY_WEBHOOK_SECRET" value="whsec_c2VjcmV0by1kZS1wcnVlYmE=" force="true"/>
+    </php>
+</phpunit>

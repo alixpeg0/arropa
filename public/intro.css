@@ -1,0 +1,30 @@
+#intro{margin:auto;width:min(560px,94vw);max-height:94dvh;padding:18px 26px 22px;border:0;border-radius:24px;background:#0f5c5a;color:#fff;text-align:center;box-shadow:0 30px 80px #0007;overflow:auto}
+#intro::backdrop{background:#0b2328cc;backdrop-filter:blur(6px)}
+.intro-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.intro-bars i{height:5px;border-radius:5px;background:#ffffff33;overflow:hidden}
+.intro-bars b{display:block;height:100%;background:#ffb545;transform:scaleX(0);transform-origin:left}
+#intro .intro-skip{display:block;width:auto;margin:10px -8px 0 auto;padding:4px 10px;background:none;border:0;box-shadow:none;color:#fff;font-size:13px}
+.intro-scene{display:none}
+.intro-scene.on{display:block}
+.intro-scene svg{display:block;width:100%;height:auto;max-height:44dvh}
+.intro-scene small{color:#99e3d3}
+.intro-scene h3{margin:6px 0;font-size:clamp(24px,5vw,32px)}
+.intro-scene p{margin:0 auto;max-width:400px;min-height:50px;color:#eef6f4}
+.intro-controls{display:flex;justify-content:center;gap:12px;margin-top:18px}
+#intro .intro-controls button{width:auto;padding:10px 16px;white-space:nowrap;font-size:14px}
+#intro .intro-controls button:last-child{background:#ffb545;color:#14333a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* movimiento cuadro por cuadro */
+.pop,.fly,.fill,.soar{transform-box:fill-box;transform-origin:center}
+.pop{animation:drop .7s steps(1) var(--d) both}
+.fly{animation:send 1.8s steps(8) var(--d) infinite both}
+.dash{animation:dash 1s steps(4) infinite}
+.fill{transform-origin:left;animation:grow 2.4s steps(10) both}
+.soar{animation:soar 3s steps(14) both}
+.paused .intro-scene *{animation-play-state:paused!important}
+@keyframes send{0%{opacity:0;transform:translate(-40px,0)}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(115px,40px) rotate(180deg)}}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes soar{from{transform:translate(-90px,50px)}to{transform:translate(150px,-30px)}}
+@media(prefers-reduced-motion:reduce){#intro *{animation:none!important}}

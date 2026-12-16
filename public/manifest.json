@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Arropa",
+  "short_name": "Arropa",
+  "description": "Apoyo entre todos para estudiantes foráneos y personas con una necesidad",
+  "lang": "es-MX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#efe4cf",
+  "theme_color": "#0f5c5a",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

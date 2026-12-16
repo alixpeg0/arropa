@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "./heredado.css";
+
+/* Paleta VIAJANDA: azul oscuro (confianza), turquesa (colaboración), verde (meta lograda). */
+:root{--ink:#10294a;--teal:#0d7f86;--mint:#5fd0c5;--paper:#fff;--kraft:#eef4f8;--coral:#e8603c;--sun:#ffc14d}
+.scene,.stat.main{background:linear-gradient(140deg,#10294a,#0d7f86)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.cards section{margin:0;overflow:hidden}
+.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.bar{height:12px;border-radius:12px;background:#10294a14;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--mint);transform-origin:left;animation:fill 1s steps(10) both}
+.bar i.done{background:#2f9e5b}
+@keyframes fill{from{transform:scaleX(0)}}
+textarea{width:100%;padding:13px 15px;border:1.5px solid #10294a33;border-radius:12px;font:inherit;min-height:120px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #10294a14}
+.scroll{overflow-x:auto}
+.field-error{color:#a3341b;font-size:13px;display:block}
+h1{font-size:clamp(32px,4.5vw,46px);margin:8px 0 18px}
+h3{font-size:20px}
+main{display:block}
+fieldset{border:0}
+h1,h2,h3{font-weight:800}
+.scene>small,.scene h1{margin-left:0}
+.scene p+.row{margin-top:8px}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;letter-spacing:-1.5px}
+.brand img{border-radius:12px;animation:wiggle 2.4s steps(1) infinite}
+
+/* Asistente animado */
+.assistant{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.assistant .assistant-face{width:92px;height:92px;padding:0;background:none;border:0;box-shadow:none}
+.assistant.open .assistant-face{width:76px;height:76px}
+.mascot{width:100%;height:100%;overflow:visible}
+.m-body{animation:bounce 1.6s steps(1) infinite}
+.m-shadow,.m-eyes,.m-arm,.m-mouth{transform-box:fill-box;transform-origin:center}
+.m-shadow{animation:squash 1.6s steps(1) infinite}
+.m-eyes{animation:blink 3.2s steps(1) infinite}
+.m-arm.left{transform-origin:100% 100%}
+.m-arm.right{transform-origin:0 100%;animation:wave 1.2s steps(1) infinite}
+.open .m-mouth{animation:talk .5s steps(1) 8}
+.assistant-panel{position:relative;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 190px);overflow:auto;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px;box-shadow:8px 8px 0 #10294a26}
+.assistant .assistant-close{position:absolute;top:8px;right:8px;width:30px;height:30px;padding:0;background:#eef4f8;color:var(--ink);border:0;box-shadow:none}
+.bubble{margin:0 34px 12px 0;color:var(--ink);font-weight:700;min-height:48px}
+.caret{color:var(--teal)}
+.assistant-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.assistant .assistant-options button{font-size:13px;padding:8px}
+.assistant .assistant-options button[aria-pressed=true]{background:var(--sun)}
+.assistant .assistant-nudge{width:auto;background:var(--sun);color:var(--ink);animation:drop .7s steps(1) both}
+.perks{list-style:none;padding:0;margin:0 0 12px}
+.perks li{display:flex;gap:10px;background:#eef4f8;border-radius:14px;padding:9px 11px;margin-bottom:7px;animation:drop .6s steps(1) both}
+.perks b{font-size:22px}
+.perks span{font-size:13px;color:#4d6266}
+.perks strong{display:block;color:var(--ink);font-size:14px}
+.pop-enter-active{animation:drop .5s steps(1) both}
+
+/* Ventajas de Pey en la portada */
+.why-pey{background:linear-gradient(140deg,#10294a,#0d7f86);color:#fff}
+.why-pey p{color:#dcecf5}
+.why-pey ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;list-style:none;padding:0}
+.why-pey li{background:#fff;color:var(--ink);border-radius:16px;padding:16px;animation:drop .7s steps(1) both}
+.why-pey li b{display:inline-block;font-size:34px;animation:wiggle 1.4s steps(1) infinite}
+.why-pey li strong{display:block;margin:4px 0}
+.why-pey li span{font-size:14px;color:#4d6266}
+body{padding-bottom:90px}
+
+@keyframes bounce{0%{transform:none}20%{transform:translateY(-6px) rotate(-3deg)}40%{transform:translateY(-10px) rotate(2deg)}60%{transform:translateY(-4px)}80%{transform:translateY(2px) scale(1.04,.96)}}
+@keyframes squash{0%,80%{transform:none}20%,60%{transform:scaleX(.85)}40%{transform:scaleX(.7)}}
+@keyframes blink{0%,44%,52%,100%{transform:none}46%{transform:scaleY(.1)}}
+@keyframes wave{0%{transform:rotate(0)}25%{transform:rotate(-22deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}
+@keyframes talk{0%{transform:none}50%{transform:scaleY(.45)}}
+@media print{.assistant{display:none}}
+.assistant-panel{display:flex;flex-direction:column;overflow:hidden}
+.assistant-panel>.bubble,.assistant-panel>.button,.assistant-options{flex:none}
+.perks{flex:1;min-height:0;overflow-y:auto}
+@media(max-height:820px){.perks li{padding:6px 10px}.perks span{font-size:12px}}
+.thumb{width:84px;height:56px;object-fit:cover;border-radius:10px}
